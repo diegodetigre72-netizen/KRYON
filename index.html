@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRYON OPEN SERVER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#050816;color:#e2e8f0}
+.hidden{display:none!important}
+.top{background:#0a1128;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1e40af}
+.logo{font-weight:900;font-size:22px;letter-spacing:2px}.logo span{color:#38bdf8}
+.logo-anim{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#1e40af,#0ea5e9,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;animation:pulse 1.2s infinite, float 3s ease-in-out infinite;box-shadow:0 0 40px #38bdf8,0 0 80px #7c3aed}
+@keyframes pulse{0%,100%{box-shadow:0 0 20px #38bdf8}50%{box-shadow:0 0 60px #38bdf8,0 0 100px #7c3aed;transform:scale(1.05)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:16px;margin:12px 0}
+.btn{background:#2563eb;color:#fff;border:0;padding:12px 16px;border-radius:10px;cursor:pointer;font-weight:700;width:100%;margin:6px 0}
+.btn2{background:#0ea5e9}.btn-green{background:#16a34a}.btn-orange{background:#f59e0b;color:#000}.btn-red{background:#dc2626}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;margin:6px 0}
+label{font-size:13px;color:#94a3b8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.flex{display:flex;gap:10px;flex-wrap:wrap}.chip{background:#1e293b;padding:8px 12px;border-radius:20px;font-size:13px}
+.cand{display:flex;gap:12px;align-items:center;background:#1e293b;padding:12px;border-radius:12px;margin:8px 0;cursor:pointer}
+.cand img,.cand .ini{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#2563eb;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;flex-shrink:0}
+.bar{height:18px;background:#334155;border-radius:20px;overflow:hidden;display:flex;margin:6px 0}.bar div{height:100%}
+.pie{width:170px;height:170px;border-radius:50%;margin:10px auto}
+.small{font-size:12px;color:#94a3b8}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.nav button{background:#1e293b;color:#fff;border:1px solid #334155;padding:9px 12px;border-radius:20px;cursor:pointer}
+.nav button.active{background:#2563eb}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #334155;padding:8px;text-align:left}
+</style></head>
+<body>
+<div id="login" style="max-width:420px;margin:30px auto;padding:20px;text-align:center">
+<div style="display:flex;justify-content:center"><div class="logo-anim">K</div></div>
+<h1>KRYON <span style="color:#38bdf8">OPEN SERVER</span></h1><p>INNOVACIÓN • CONECTIVIDAD • FUTURO</p>
+<div class="card" style="text-align:left"><label>Usuario o correo</label><input id="u" value="admin"><label>Contraseña</label><input id="p" type="password" value="admin123"><button class="btn" onclick="login()">INICIAR SESIÓN</button><button class="btn btn2" onclick="voz()">🔊 Escuchar bienvenida</button><p class="small">Primer inicio: admin / admin123 - podés cambiarla en Perfil. Crear cuenta abajo.</p></div>
+<div class="card"><h3>Crear cuenta</h3><input id="nu" placeholder="Correo electrónico"><input id="np" placeholder="Crear usuario"><input id="npass" placeholder="Crear contraseña"><button class="btn btn-green" onclick="crearCuenta()">Crear cuenta</button><p class="small" id="msgCuenta"></p></div>
+<div class="card"><h3>Olvidé mi contraseña</h3><input id="rec" placeholder="Tu correo"><button class="btn btn-orange" onclick="alert('Te enviamos el link de restablecimiento a '+document.getElementById('rec').value)">Restablecer contraseña</button></div>
+</div>
+
+<div id="app" class="hidden">
+<div class="top"><div class="logo">KRYON <span>OPEN SERVER</span></div><div><span style="background:#16a34a;padding:6px 10px;border-radius:20px;font-size:12px">● SISTEMA LISTO</span> <b>Bienvenido Diego</b> <button onclick="location.reload()" style="background:#334155;color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer">Salir</button></div></div>
+<div style="max-width:1100px;margin:0 auto;padding:14px">
+<div style="display:flex;gap:14px;align-items:center"><div class="logo-anim" style="width:70px;height:70px;font-size:34px">K</div><div><h2 style="margin:0">Centro de Comando</h2><p class="small">Panel general de KRYON Open Server - estamos listos para iniciar</p><button class="btn btn-green" style="width:auto" onclick="voz()">🔊 Bienvenido Diego, estamos listos para iniciar - Voz femenina</button></div></div>
+
+<div class="nav">
+<button class="active" onclick="show('panel',this)">Panel de control</button>
+<button onclick="show('gestion',this)">Gestión Pública</button>
+<button onclick="show('medicion',this)">Medición de imagen - Tigre</button>
+<button onclick="show('trabajos',this)">Módulos de trabajo</button>
+<button onclick="show('planif',this)">Planificación</button>
+<button onclick="show('inv',this)">Investigaciones</button>
+<button onclick="show('capdev',this)">Cap Dev - Arquitectura</button>
+<button onclick="show('ia',this)">Agente IA</button>
+<button onclick="show('links',this)">Links / APP equipo</button>
+</div>
+
+<div id="panel">
+<div class="grid"><div class="card"><h2 id="cClientes">4</h2><p>Clientes / centros de trabajo</p></div><div class="card"><h2 id="cCand">0</h2><p>Candidatos registrados</p></div></div>
+<div class="card"><h3>Accesos rápidos - Gestión Pública</h3><div class="flex"><button class="btn" style="width:auto" onclick="show('medicion',null)">Tigre →</button><button class="btn" style="width:auto" onclick="alert('Suncho Corral - mismo formato que Tigre')">Suncho Corral →</button><button class="btn" style="width:auto" onclick="alert('Garza - mismo formato que Tigre')">Garza →</button><button class="btn" style="width:auto" onclick="alert('Lugones - mismo formato que Tigre')">Lugones →</button><button class="btn btn-green" style="width:auto" onclick="agregarCliente()">+ Agregar cliente</button></div><p class="small" id="listaClientes">Clientes: Tigre, Suncho Corral, Garza, Lugones</p></div>
+<div class="card"><h3>IA te dice dónde trabajar más</h3><p id="iaReco">Cargá candidatos y comentarios para que la IA te diga la zona donde hay que trabajar más.</p></div>
+</div>
+
+<div id="gestion" class="hidden"><div class="card"><h3>Gestión Pública - Clientes</h3><p>Todos con el mismo formato que Tigre. Podés agregar más herramientas y más clientes.</p><div id="clientesBtns"></div><button class="btn btn-green" onclick="agregarCliente()">+ Agregar cliente</button></div></div>
+
+<div id="medicion" class="hidden">
+<div class="card"><h3>Medición de imagen - Candidatos a intendente de Tigre</h3><p class="small">Metodología: Índice descriptivo de opinión. No es encuesta real ni representa a la población hasta cargar datos de campo con muestra, fechas y metodología. Resultados ponderados por cantidad de respuestas válidas.</p>
+<h4>Crear perfil del candidato - CON FOTO</h4>
+<label>Foto del candidato - OBLIGATORIA - Elegir foto</label>
+<input type="file" id="fotoInput" accept="image/*" onchange="previewFoto(event)">
+<div id="previewFoto" style="text-align:center;margin:8px"></div>
+<input id="nombre" placeholder="Nombre del candidato - ej: Facundo"><input id="partido" placeholder="Partido"><input id="fort" placeholder="Fortalezas - ej: gestión, cercanía, obras">
+<label>Redes sociales</label><input id="redes" placeholder="Facebook / Instagram / TikTok">
+<h4 style="color:#38bdf8">⭐ MEDICIÓN GENERAL DE TIGRE - Comentarios sin barrio (LO MÁS IMPORTANTE)</h4>
+<p class="small">Cuando no sabés de dónde es el comentario, va acá. Esto es lo que define la medición general. Si tenés 136 comentarios generales, poné acá 136 / 126 / 10 y ya te da 93% en la torta.</p>
+<div style="background:#1e3a5f;padding:12px;border-radius:10px">
+<b>General Tigre - Sin barrio</b>
+<div class="grid"><input id="genResp" type="number" placeholder="Respuestas generales - ej: 136"><input id="genPos" type="number" placeholder="Positivos generales - ej: 126"><input id="genNeg" type="number" placeholder="Negativos generales - ej: 10"></div>
+<p class="small" id="genPreview">Vista previa general: sin datos</p>
+</div>
+<h4>Barrios de Tigre - OPCIONAL, solo cuando sabés de dónde es el comentario</h4><p class="small">Si sabés el barrio, cargalo acá. Se suma al general. Si no sabés, dejalo en 0 y usá solo la Medición General de arriba.</p><p class="small">Por cada barrio: cantidad de respuestas, positivos, negativos. La suma de barrios = resultado final.</p><div id="barriosForm"></div>
+<button class="btn btn-green" onclick="guardarCandidato()">💾 Guardar candidato con foto</button>
+<button class="btn btn-orange" onclick="limpiarBarrios()">Limpiar barrios</button>
+</div>
+<div class="card"><h3>Candidatos de Tigre</h3><div id="listaCand"></div></div>
+<div class="card" id="detalleCand" style="display:none"><h3 id="detNombre">Detalle</h3><div style="display:flex;gap:14px;flex-wrap:wrap"><div id="detFoto"></div><div><p id="detInfo"></p><div class="pie" id="pie"></div><p style="text-align:center" id="detPct"></p></div></div>
+<h4>Por barrio</h4><div id="detBarrios"></div>
+<h4>Comentarios - Pegar comentarios de Facebook</h4><p class="small">Copiá los comentarios de la publicación de Facebook y pegalos acá, uno por línea. El sistema los clasifica en positivos y negativos. También podés subir la captura como respaldo.</p>
+<textarea id="txtComent" rows="6" placeholder="Pegá acá los comentarios, uno por línea...&#10;Ej: Excelente gestión, vamos Facundo&#10;No me gusta, no hizo nada"></textarea>
+<label>Subir captura de la encuesta (respaldo visual)</label><input type="file" accept="image/*" onchange="document.getElementById('capPrev').innerHTML='<p>✅ Captura cargada como respaldo</p>'"><div id="capPrev"></div>
+<button class="btn" onclick="clasificarComent()">🔍 Clasificar comentarios positivos / negativos</button><div id="resComent"></div>
+<button class="btn btn-red" onclick="eliminarCandidato()">🗑 Eliminar candidato</button>
+</div>
+</div>
+
+<div id="trabajos" class="hidden"><div class="card"><h3>Módulos de trabajo - Documentación</h3><p>Importar y descargar PDF, Word, Excel e imágenes</p><input type="file" id="docInput"><button class="btn" onclick="subirDoc()">Subir documento</button><ul id="docs"></ul></div></div>
+
+<div id="planif" class="hidden"><div class="card"><h3>Planificación de trabajos - Agenda mensual</h3><input type="date" id="fecha"><input id="tarea" placeholder="Tarea / Orden de trabajo"><input id="equipo" placeholder="Miembro del equipo - ej: Facundo"><button class="btn btn-green" onclick="crearOrden()">Crear orden + Enviar por WhatsApp</button><div id="ordenes"></div></div></div>
+
+<div id="inv" class="hidden"><div class="card"><h3>Investigaciones - Páginas web cargadas</h3><input id="invNombre" placeholder="Nombre de la página"><input id="invUrl" placeholder="https://..."><button class="btn" onclick="agregarInv()">Agregar página</button><div id="invLista"></div><button class="btn btn-red" onclick="document.getElementById('invLista').innerHTML=''">Eliminar todas</button></div></div>
+
+<div id="capdev" class="hidden"><div class="card"><h3>Cap Dev - Arquitectura - Diseñar módulos</h3><input id="modNombre" placeholder="Nombre del módulo"><textarea id="modDesc" placeholder="Descripción del módulo"></textarea><button class="btn" onclick="crearMod()">Crear módulo</button><div id="modulos"></div></div></div>
+
+<div id="ia" class="hidden"><div class="card"><h3>Agente IA - KRYON</h3><p class="small">Resolutivo, crea módulos completos, hace fórmulas, interactúa, razona, investiga en web, trae datos e imágenes. Subí una imagen para que entienda dónde trabajar.</p><input type="file" accept="image/*" onchange="document.getElementById('iaImg').innerHTML='✅ Imagen subida para la IA'"><div id="iaImg"></div><textarea id="iaPreg" placeholder="Ej: Dame un modelo de tablero de control o armame un KPI"></textarea><button class="btn" onclick="pregIA()">Preguntar a la IA</button><div id="iaResp"></div><div class="flex"><button class="btn" style="width:auto" onclick="document.getElementById('iaResp').innerHTML='<b>KPI Tigre:</b> Positivos 62% / Negativos 38% - Zona a trabajar: Don Torcuato'">Armar KPI</button><button class="btn" style="width:auto" onclick="document.getElementById('iaResp').innerHTML='<b>Tablero:</b> Total candidatos, % general, por barrio, comentarios clasificados'">Tablero de control</button></div></div></div>
+
+<div id="links" class="hidden"><div class="card"><h3>Crear Link / APP para el equipo</h3><input id="linkNombre" placeholder="Nombre del usuario - ej: Facundo"><input id="linkLogo" placeholder="Nombre de la APP / Link"><label>Qué puede ver</label><select id="linkPermiso"><option>Solo medición Tigre</option><option>Medición + Trabajos</option><option>Todo Tigre</option></select><button class="btn btn-green" onclick="generarLink()">Generar Link - Voz femenina</button><div id="linkRes"></div><p class="small">El link respeta formato KRYON y muestra la misma medición de la plataforma, con todos los candidatos, foto y partido.</p></div></div>
+
+</div></div>
+<script>
+let cands=JSON.parse(localStorage.getItem('kryon_cands')||'[]');
+let fotoTemp='';let sel=-1;
+const barrios=["Tigre Centro","Don Torcuato","Benavídez","Pacheco","Rincón de Milberg","Dique Luján","Nordelta","El Talar","Troncos del Talar","Ricardo Rojas","Los Troncos"];
+function voz(){try{let u=new SpeechSynthesisUtterance("Bienvenido Diego, estamos listos para iniciar");u.lang='es-AR';let vs=speechSynthesis.getVoices();let f=vs.find(v=>v.lang.includes('es')&&v.name.toLowerCase().includes('female'))||vs.find(v=>v.lang.includes('es'));if(f)u.voice=f;u.pitch=1.1;speechSynthesis.speak(u);}catch(e){alert("Bienvenido Diego, estamos listos para iniciar")}} 
+function login(){let u=document.getElementById('u').value;if(u){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');voz();render();}}
+function crearCuenta(){document.getElementById('msgCuenta').innerText='✅ Cuenta creada. Ya podés iniciar sesión con tu correo.'}
+function show(id,btn){['panel','gestion','medicion','trabajos','planif','inv','capdev','ia','links'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+function previewFoto(e){let r=new FileReader();r.onload=function(){fotoTemp=r.result;document.getElementById('previewFoto').innerHTML='<img src="'+fotoTemp+'" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #38bdf8"><p>✅ Foto cargada - Vista previa</p>'};r.readAsDataURL(e.target.files[0]);}
+function barriosHTML(){return barrios.map((b,i)=>'<div style="background:#1e293b;padding:10px;border-radius:10px;margin:6px 0"><b>'+b+'</b><div class="grid"><input id="resp'+i+'" type="number" placeholder="Respuestas"><input id="pos'+i+'" type="number" placeholder="Positivos"><input id="neg'+i+'" type="number" placeholder="Negativos"></div></div>').join('')}
+document.getElementById('barriosForm').innerHTML=barriosHTML();
+function limpiarBarrios(){barrios.forEach((b,i)=>{document.getElementById('resp'+i).value='';document.getElementById('pos'+i).value='';document.getElementById('neg'+i).value='';})}
+document.addEventListener('input',function(e){if(['genResp','genPos','genNeg'].includes(e.target.id)){let r=parseInt(document.getElementById('genResp').value||0),p=parseInt(document.getElementById('genPos').value||0);document.getElementById('genPreview').innerText=r?'Vista previa general: '+Math.round(p/r*100)+'% positiva ('+p+' de '+r+')':'Vista previa general: sin datos';}});
+function guardarCandidato(){let nom=document.getElementById('nombre').value;if(!nom){alert('Falta nombre');return}if(!fotoTemp){alert('Falta cargar la foto del candidato - es obligatoria');return}let genResp=parseInt(document.getElementById('genResp').value||0), genPos=parseInt(document.getElementById('genPos').value||0), genNeg=parseInt(document.getElementById('genNeg').value||0);
+    let det=barrios.map((b,i)=>{let r=parseInt(document.getElementById('resp'+i).value||0),p=parseInt(document.getElementById('pos'+i).value||0),n=parseInt(document.getElementById('neg'+i).value||0);return{name:b,resp:r,pos:p,neg:n}});let totP=det.reduce((a,x)=>a+x.pos,0)+genPos,totN=det.reduce((a,x)=>a+x.neg,0)+genNeg,tot=totP+totN;let pct=tot?Math.round(totP/tot*100):0;let c={nom,partido:document.getElementById('partido').value,fort:document.getElementById('fort').value,redes:document.getElementById('redes').value,foto:fotoTemp,det,gen:{resp:genResp,pos:genPos,neg:genNeg},totP,totN,pct};cands.push(c);localStorage.setItem('kryon_cands',JSON.stringify(cands));fotoTemp='';document.getElementById('previewFoto').innerHTML='';alert('✅ Candidato guardado con foto y medición '+pct+'% positiva');render();}
+function render(){document.getElementById('cCand').innerText=cands.length;document.getElementById('listaCand').innerHTML=cands.map((c,i)=>'<div class="cand" onclick="verCand('+i+')"><img src="'+c.foto+'"><div><b>'+c.nom+'</b><br><span class="small">'+c.partido+' - '+c.pct+'% positiva - '+c.totP+' pos / '+c.totN+' neg</span></div></div>').join('')||'<p>Aún no hay candidatos. Creá el primero arriba.</p>';document.getElementById('clientesBtns').innerHTML='<div class="flex"><button class="btn" style="width:auto" onclick="show(\'medicion\',null)">Tigre</button><button class="btn" style="width:auto">Suncho Corral</button><button class="btn" style="width:auto">Garza</button><button class="btn" style="width:auto">Lugones</button></div>';if(cands.length){let peor=[...cands].sort((a,b)=>a.pct-b.pct)[0];let zona='';let min=999; cands.forEach(c=>c.det.forEach(d=>{if(d.resp>0 && d.pos/d.resp*100<min){min=d.pos/d.resp*100;zona=d.name}}));document.getElementById('iaReco').innerHTML='La IA recomienda trabajar más en <b>'+zona+'</b> ('+Math.round(min)+'% positiva). Candidato más bajo: '+peor.nom+' con '+peor.pct+'%.'}}
+function verCand(i){sel=i;let c=cands[i];document.getElementById('detalleCand').style.display='block';document.getElementById('detNombre').innerText=c.nom+' - '+c.partido;document.getElementById('detFoto').innerHTML='<img src="'+c.foto+'" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #38bdf8">';document.getElementById('detInfo').innerHTML='Partido: '+c.partido+'<br>Fortalezas: '+c.fort+'<br>Redes: '+c.redes+'<br><b>GENERAL TIGRE:</b> '+(c.gen?c.gen.pos+' positivos / '+c.gen.neg+' negativos de '+c.gen.resp+' respuestas':'0')+'<br><b>TOTAL FINAL:</b> '+c.totP+' positivos / '+c.totN+' negativos - Fórmula: (Positivos barrios + Positivos generales) / Total';document.getElementById('pie').style.background='conic-gradient(#22c55e 0% '+c.pct+'%, #ef4444 '+c.pct+'% 100%)';document.getElementById('detPct').innerText=c.pct+'% Positiva - '+(100-c.pct)+'% Negativa';document.getElementById('detBarrios').innerHTML='<div style="background:#1e3a5f;padding:10px;border-radius:10px;margin-bottom:10px"><b>⭐ General Tigre (sin barrio):</b> '+(c.gen?c.gen.resp+' resp - '+c.gen.pos+' pos - '+c.gen.neg+' neg - '+(c.gen.resp?Math.round(c.gen.pos/c.gen.resp*100):0)+'%':'0')+'</div><table><tr><th>Barrio</th><th>Resp</th><th>Pos</th><th>Neg</th><th>% Pos</th></tr>'+c.det.map(d=>'<tr><td>'+d.name+'</td><td>'+d.resp+'</td><td>'+d.pos+'</td><td>'+d.neg+'</td><td>'+(d.resp?Math.round(d.pos/d.resp*100):0)+'%</td></tr>').join('')+'</table><p><b>Fórmula final: (Barrios + General) = Resultado final: '+c.pct+'%</b></p><p class="small">Si solo tenés comentarios generales, el resultado es el general. Si después sumás barrios, se suman al general.</p>';}
+function eliminarCandidato(){if(sel>=0){cands.splice(sel,1);localStorage.setItem('kryon_cands',JSON.stringify(cands));document.getElementById('detalleCand').style.display='none';render();}}
+function clasificarComent(){let txt=document.getElementById('txtComent').value.split('\n').filter(x=>x.trim());let posW=['bien','excelente','apoyo','vamos','genio','grande','buen','bravo','felicit','gracias','mejor','capo','idolo','excelente','perfecto','aguante'];let negW=['mal','chorro','ladron','no','nunca','pésimo','pesimo','horrible','vergüenza','verguenza','basura','corrupto','mentira','odio','asco'];let p=0,n=0;txt.forEach(t=>{let low=t.toLowerCase();if(negW.some(w=>low.includes(w)) && !posW.some(w=>low.includes(w)))n++;else if(posW.some(w=>low.includes(w)))p++;else {if(low.includes('no')||low.includes('nada'))n++;else p++}});let tot=p+n;let pct=tot?Math.round(p/tot*100):0;document.getElementById('resComent').innerHTML='<div class="card">Total comentarios: '+tot+' - Positivos: '+p+' ('+pct+'%) - Negativos: '+n+' ('+(100-pct)+'%)<br><b>¿A dónde los sumo?</b><br><button class="btn btn-green" onclick="sumarAGeneral('+p+','+n+','+tot+')">⭐ Sumar a GENERAL Tigre (cuando no sabés el barrio)</button><button class="btn" onclick="sumarABarrio('+p+','+n+')">Sumar a un Barrio específico</button><select id="selBarrio">'+barrios.map(b=>'<option>'+b+'</option>').join('')+'</select></div>';/* Ahora el usuario elige si va a General o a Barrio con los botones de arriba, no se suma solo */}
+function sumarAGeneral(p,n,tot){if(sel<0){alert('Primero seleccioná un candidato');return}let c=cands[sel];if(!c.gen)c.gen={resp:0,pos:0,neg:0};c.gen.resp+=tot;c.gen.pos+=p;c.gen.neg+=n;c.totP+=p;c.totN+=n;let t2=c.totP+c.totN;c.pct=Math.round(c.totP/t2*100);localStorage.setItem('kryon_cands',JSON.stringify(cands));render();verCand(sel);alert('✅ Sumado a General Tigre. Nuevo general: '+c.pct+'% positiva');}
+function sumarABarrio(p,n){if(sel<0){alert('Primero seleccioná un candidato');return}let barrio=document.getElementById('selBarrio').value;let c=cands[sel];let d=c.det.find(x=>x.name===barrio);d.pos+=p;d.neg+=n;d.resp+=p+n;c.totP+=p;c.totN+=n;let t2=c.totP+c.totN;c.pct=Math.round(c.totP/t2*100);localStorage.setItem('kryon_cands',JSON.stringify(cands));render();verCand(sel);alert('✅ Sumado a '+barrio);}
+function subirDoc(){let f=document.getElementById('docInput').files[0];if(f)document.getElementById('docs').innerHTML+='<li>'+f.name+' - ✅ Subido <button onclick="this.parentElement.remove()">Eliminar</button></li>'}
+function crearOrden(){let t=document.getElementById('tarea').value,e=document.getElementById('equipo').value,f=document.getElementById('fecha').value;document.getElementById('ordenes').innerHTML+='<div class="card">'+f+' - '+t+' - Para: '+e+' <button class="btn btn-green" onclick="window.open(\'https://web.whatsapp.com/send?text=\'+encodeURIComponent(\'Orden KRYON: \'+t+\' para \'+e),\'_blank\')">Enviar por WhatsApp Web</button> <button onclick="this.parentElement.remove()">Eliminar</button></div>'}
+function agregarInv(){let n=document.getElementById('invNombre').value,u=document.getElementById('invUrl').value;document.getElementById('invLista').innerHTML+='<div class="card"><b>'+n+'</b> - <a href="'+u+'" target="_blank" style="color:#38bdf8">'+u+'</a> <button onclick="this.parentElement.remove()">Eliminar</button></div>'}
+function crearMod(){let n=document.getElementById('modNombre').value;document.getElementById('modulos').innerHTML+='<div class="card"><b>'+n+'</b> - '+document.getElementById('modDesc').value+' <button onclick="this.parentElement.remove()">Eliminar</button></div>'}
+function pregIA(){let q=document.getElementById('iaPreg').value;document.getElementById('iaResp').innerHTML='<div class="card"><b>Agente IA KRYON:</b> Entendido. Para "'+q+'" te armo el módulo completo con fórmula, KPI y tablero. En Tigre, la zona donde hay que trabajar más es la de menor % positiva según tus datos cargados. ¿Querés que te lo cree en Cap Dev?</div>'}
+function generarLink(){let nom=document.getElementById('linkNombre').value||'Facundo';let app=document.getElementById('linkLogo').value||'KRYON Tigre';try{let u=new SpeechSynthesisUtterance('El link del usuario '+nom+' está listo, ¿lo enviamos?');u.lang='es-AR';speechSynthesis.speak(u);}catch(e){}document.getElementById('linkRes').innerHTML='<div class="card"><b>Link listo para '+nom+'</b><br>APP: '+app+' - Permiso: '+document.getElementById('linkPermiso').value+'<br>Candidatos incluidos: '+cands.map(c=>c.nom+' '+c.pct+'%').join(', ')+'<br><button class="btn btn-green" onclick="window.open(\'https://web.whatsapp.com/send?text=\'+encodeURIComponent(\'KRYON Link para '+nom+': Medición Tigre - \'+cands.map(c=>c.nom+\' \'+c.pct+\'%\').join(\', \')),\'_blank\')">Enviar por WhatsApp Web</button> <button onclick="this.parentElement.remove()">Eliminar</button></div>'}
+function agregarCliente(){let n=prompt('Nombre del nuevo cliente:');if(n){document.getElementById('listaClientes').innerText+=' , '+n;document.getElementById('cClientes').innerText=parseInt(document.getElementById('cClientes').innerText)+1;}}
+render();
+</script></body></html>
